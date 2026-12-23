@@ -30,7 +30,9 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 nav.main{display:flex;gap:28px;align-items:center}
 nav.main a{color:var(--mute);text-decoration:none;font-size:15px}nav.main a:hover{color:#fff}
 nav.main .btn{color:#fff;min-height:42px;padding:0 18px;font-size:14px}
-@media(max-width:760px){nav.main a:not(.btn){display:none}}
+nav.main .s{display:none}
+@media(max-width:760px){nav.main a:not(.btn):not(.m){display:none}nav.main{gap:14px}nav.main a.m{font-size:14px;color:#E9E3F7}nav.main .l{display:none}nav.main .s{display:inline}nav.main .btn{padding:0 13px;min-height:38px;font-size:13px}.logo svg{height:36px}}
+@media(max-width:370px){nav.main{gap:10px}nav.main a.m{font-size:13px}.logo svg{height:30px}nav.main .btn{padding:0 10px}}
 .hero{position:relative;padding:110px 0 120px;overflow:hidden}
 .hero:before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.30),rgba(139,92,246,0) 65%);pointer-events:none}
 .hero h1{font-size:clamp(46px,8.4vw,96px);max-width:900px}
@@ -113,6 +115,7 @@ textarea:focus{outline:2px solid var(--lila);border-color:transparent}
 .contact a:hover{border-color:var(--lila2)}
 .contact svg{width:26px;height:26px;color:var(--lila2);flex:none}
 .contact small{display:block;color:var(--mute);font-size:13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#8B5CF6;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{border-top:1px solid rgba(58,45,85,.55);padding:34px 0 46px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--mute);text-decoration:none;margin-left:22px}footer a:hover{color:#fff}
@@ -153,7 +156,7 @@ body.show-impressum #impressum,body.show-datenschutz #datenschutz{display:block}
 <path d="M260.95200000000006 184.0V171.4H268.728V173.164H262.896V176.8H268.26000000000005V178.564H262.896V184.0Z M284.61800000000005 184.0V171.4H286.562V184.0Z M303.19000000000005 184.0V171.4H305.134V182.236H311.20000000000005V184.0Z M326.982 184.0V171.4H330.636L333.39 182.704H333.678L336.432 171.4H340.086V184.0H338.196V172.768H337.908L335.172 184.0H331.896L329.16 172.768H328.872V184.0Z M360.998 184.252Q359.57599999999996 184.252 358.47799999999995 183.748Q357.38 183.244 356.759 182.263Q356.138 181.282 356.138 179.878V179.428H358.06399999999996V179.878Q358.06399999999996 181.21 358.865 181.876Q359.666 182.542 360.998 182.542Q362.34799999999996 182.542 363.0319999999999 181.975Q363.71599999999995 181.408 363.71599999999995 180.508Q363.71599999999995 179.914 363.39199999999994 179.536Q363.068 179.158 362.474 178.933Q361.88 178.708 361.05199999999996 178.51L360.38599999999997 178.348Q359.17999999999995 178.06 358.289 177.637Q357.39799999999997 177.214 356.912 176.512Q356.426 175.81 356.426 174.712Q356.426 173.596 356.975 172.804Q357.524 172.012 358.496 171.57999999999998Q359.46799999999996 171.148 360.782 171.148Q362.096 171.148 363.131 171.598Q364.166 172.048 364.76 172.93Q365.354 173.812 365.354 175.144V175.792H363.428V175.144Q363.428 174.334 363.095 173.82999999999998Q362.762 173.326 362.168 173.09199999999998Q361.57399999999996 172.858 360.782 172.858Q359.63 172.858 358.991 173.335Q358.352 173.812 358.352 174.65800000000002Q358.352 175.234 358.631 175.603Q358.90999999999997 175.972 359.44999999999993 176.20600000000002Q359.98999999999995 176.44 360.79999999999995 176.62L361.46599999999995 176.782Q362.69 177.052 363.626 177.475Q364.56199999999995 177.898 365.102 178.618Q365.642 179.338 365.642 180.472Q365.642 181.606 365.075 182.452Q364.508 183.298 363.46399999999994 183.775Q362.41999999999996 184.252 360.998 184.252Z" fill="#F3EEFF"/>
 </svg></a>
 <nav class="main hide-legal" aria-label="Hauptmenü">
-<a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#projekt">Projekt planen</a>
+<a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a class="m" href="#projekt"><span class="l">Projekt planen</span><span class="s">Projekt</span></a><a class="m" href="#kontakt">Kontakt</a>
 <a class="btn btn-p" href="https://wa.me/4915560491956" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 </div></header>
@@ -279,7 +282,7 @@ body.show-impressum #impressum,body.show-datenschutz #datenschutz{display:block}
 </div></section>
 
 <footer><div class="wrap">
-<span>© 2026 Damask Films · Mouhammad Sanbaki</span>
+<span>© 2026 Damask Films</span>
 <span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span>
 </div></footer>
 
@@ -354,6 +357,15 @@ draw();
 function route(){var h=location.hash.slice(1);document.body.classList.remove('show-legal','show-impressum','show-datenschutz');if(h==='impressum'||h==='datenschutz'){document.body.classList.add('show-legal','show-'+h);setTimeout(function(){window.scrollTo(0,0)},0)}}
 window.addEventListener('hashchange',route);route();
 })();
+</script>
+<div id="toast"></div>
+<script>
+(function(){var M='kontakt@damaskfilms.de',T=document.getElementById('toast'),tm;
+function show(x){T.textContent=x;T.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){T.classList.remove('on')},4000)}
+function copy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);return}}catch(e){}try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;
+if(a.id==='em'){var b='';try{b=decodeURIComponent((a.getAttribute('href').split('body=')[1]||''))}catch(x){}copy(M+'\n\n'+b);show('Falls sich keine Mail-App öffnet: Adresse '+M+' und deine Anfrage wurden kopiert.')}
+else{copy(M);show('E-Mail-Adresse kopiert: '+M)}},true);})();
 </script>
 </body>
 </html>
