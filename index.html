@@ -91,7 +91,7 @@ section.block{padding:96px 0;border-top:1px solid rgba(58,45,85,.55)}
 .days span{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
 .days i{width:26px;height:26px;border-radius:8px;background:var(--lila);display:grid;place-items:center;font-style:normal;font-size:12px;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 .count{font-size:14px;color:var(--mute)}.count b{color:#fff;font-size:22px;font-weight:700}
-.ctrl{display:flex;flex-direction:column;gap:12px}
+.ctrl{display:flex;flex-direction:column;gap:12px;min-width:0}.planner>*{min-width:0}
 .biz{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:400 15px SG,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--lila);border-color:var(--lila)}
@@ -112,6 +112,33 @@ section.block{padding:96px 0;border-top:1px solid rgba(58,45,85,.55)}
 textarea{width:100%;min-height:90px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:400 16px SG,sans-serif;padding:14px 16px;resize:vertical}
 textarea:focus{outline:2px solid var(--lila);border-color:transparent}
 .send{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;touch-action:pan-y}
+.seg button{position:relative;z-index:1;min-height:46px;border:0;background:transparent;color:var(--mute);font:500 15px SG,sans-serif;border-radius:999px;cursor:pointer;transition:color .25s}
+.seg button[aria-selected=true]{color:#fff}
+.seg-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--lila);transition:transform .35s cubic-bezier(.3,1.2,.4,1);box-shadow:0 6px 20px rgba(139,92,246,.35)}
+.month .seg-pill{transform:translateX(100%)}
+.seg-hint{margin:2px 0 0;color:var(--mute);font-size:14px;text-align:center}
+.lbl em{font-style:normal;text-transform:none;letter-spacing:0;opacity:.7;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.panes{overflow:hidden;margin:0 -2px;padding:0 2px}
+.track{display:flex;transition:transform .45s cubic-bezier(.3,1,.4,1);align-items:flex-start}
+.pane{flex:0 0 100%;display:flex;flex-direction:column;gap:12px;padding:0 2px;transition:opacity .3s}
+.month .track{transform:translateX(-100%)}
+.ctrl:not(.month) .pane[data-pane=month],.ctrl.month .pane[data-pane=once]{opacity:0;max-height:0;pointer-events:none;visibility:hidden}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 8px}
+.card{position:relative;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:400 15px SG,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.card:active{transform:scale(.97)}
+.card b{display:block;font-weight:600;font-size:16px;margin-bottom:2px}.card small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
+.card[aria-pressed=true]{border-color:var(--lila);background:rgba(139,92,246,.16);box-shadow:inset 0 0 0 1px var(--lila)}
+.card[aria-pressed=true]:after{content:"";position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;background:var(--lila) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.card .tag{display:inline-block;vertical-align:2px;margin-left:4px;font-size:11px;font-weight:600;background:var(--gold);color:#1A1228;padding:2px 8px;border-radius:999px}
+.btn-big{width:100%;min-height:56px;font-size:17px;justify-content:center}
+.send{flex-direction:column;align-items:center;gap:10px}
+.mail-link{color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.promise{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:var(--mute);font-size:13px;text-align:center}
+.promise svg{width:16px;height:16px;color:#4ADE80;flex:none}
+.hide{display:none!important}
+
 .note{font-size:13px;color:var(--mute);margin:4px 0 0}
 .contact{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .contact a{display:flex;align-items:center;gap:14px;padding:22px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--text)}
@@ -201,7 +228,7 @@ body.show-impressum #impressum,body.show-datenschutz #datenschutz{display:block}
 <section class="block" id="projekt"><div class="wrap">
 <div class="eyebrow">Projekt planen</div>
 <h2>Stell dir dein Projekt zusammen</h2>
-<p class="lead">Klick zusammen, was du brauchst, und schick es uns. Wir melden uns mit einem passenden Angebot.</p>
+<p class="lead">Einfach antippen, was du brauchst – wir schicken dir ein unverbindliches Angebot.</p>
 <div class="planner">
 <div class="stage" aria-hidden="true">
 <div class="phone" id="phone"><div class="screen">
@@ -215,25 +242,62 @@ body.show-impressum #impressum,body.show-datenschutz #datenschutz{display:block}
 <div class="count" id="count"></div>
 </div>
 <form class="ctrl" id="form" onsubmit="return false">
-<div class="lbl">Dein Business</div>
-<div class="biz" id="biz">
-<button type="button" class="chip" aria-pressed="true">Restaurant</button>
-<button type="button" class="chip" aria-pressed="false">Friseur</button>
-<button type="button" class="chip" aria-pressed="false">Laden</button>
-<button type="button" class="chip" aria-pressed="false">Café</button>
-<button type="button" class="chip" aria-pressed="false">Sonstiges</button>
+<div class="seg" id="seg" role="tablist" aria-label="Art des Auftrags">
+<span class="seg-pill" aria-hidden="true"></span>
+<button type="button" role="tab" aria-selected="true" data-mode="once">Einmaliger Auftrag</button>
+<button type="button" role="tab" aria-selected="false" data-mode="month">Monatlich</button>
 </div>
-<div class="lbl">Was brauchst du?</div>
-<div id="items"></div>
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg><div class="t"><b id="vfxl">VFX &amp; 3D-Effekte</b><small>Für Reels, die auffallen</small></div><label class="sw"><input type="checkbox" id="vfx" aria-labelledby="vfxl"><span></span></label></div>
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg><div class="t"><b id="mtl">Jeden Monat neu</b><small>Aus: einmaliges Projekt</small></div><label class="sw"><input type="checkbox" id="mon" checked aria-labelledby="mtl"><span></span></label></div>
-<label class="lbl" for="msg">Noch was? (optional)</label>
+<p class="seg-hint" id="seghint">Ein Video, Fotos oder Flyer, einmal und fertig.</p>
+
+<div class="panes" id="panes"><div class="track">
+<div class="pane" data-pane="once">
+<div class="lbl">Was brauchst du? <em>Mehrfachauswahl</em></div>
+<div class="cards" data-q="was">
+<button type="button" class="card" aria-pressed="true" data-v="Reel"><b>Reel</b><small>Kurzes Video fürs Hochformat</small></button>
+<button type="button" class="card" aria-pressed="false" data-v="Imagefilm"><b>Imagefilm</b><small>Für Website &amp; Google</small></button>
+<button type="button" class="card" aria-pressed="false" data-v="Fotos"><b>Fotos</b><small>Laden, Team, Produkte</small></button>
+<button type="button" class="card" aria-pressed="false" data-v="Flyer"><b>Flyer</b><small>Print oder digital</small></button>
+</div>
+<div class="lbl" data-for-video>Wie lang soll das Video sein?</div>
+<div class="opts" data-q="laenge" data-single data-for-video>
+<button type="button" class="chip" aria-pressed="false">bis 30 Sek.</button><button type="button" class="chip" aria-pressed="true">30–60 Sek.</button><button type="button" class="chip" aria-pressed="false">1–2 Min.</button><button type="button" class="chip" aria-pressed="false">Weiß ich noch nicht</button>
+</div>
+<div class="lbl" data-for-dreh>Wo wird gedreht?</div>
+<div class="opts" data-q="ort" data-single data-for-dreh>
+<button type="button" class="chip" aria-pressed="true">Bei mir im Laden</button><button type="button" class="chip" aria-pressed="false">Draußen</button><button type="button" class="chip" aria-pressed="false">Mehrere Orte</button>
+</div>
+<div class="lbl">Wann?</div>
+<div class="opts" data-q="wann" data-single>
+<button type="button" class="chip" aria-pressed="false">So schnell wie möglich</button><button type="button" class="chip" aria-pressed="true">In 2–4 Wochen</button><button type="button" class="chip" aria-pressed="false">Flexibel</button>
+</div>
+</div>
+
+<div class="pane" data-pane="month">
+<div class="lbl">Wie viel Content im Monat?</div>
+<div class="cards" data-q="paket" data-single>
+<button type="button" class="card" aria-pressed="false" data-v="Klein" data-r="4" data-f="4"><b>Klein</b><small>4 Reels + 4 Fotos</small></button>
+<button type="button" class="card" aria-pressed="true" data-v="Mittel" data-r="8" data-f="8"><b>Mittel <span class="tag">Beliebt</span></b><small>8 Reels + 8 Fotos</small></button>
+<button type="button" class="card" aria-pressed="false" data-v="Groß" data-r="16" data-f="12"><b>Groß</b><small>16 Reels + 12 Fotos</small></button>
+<button type="button" class="card" aria-pressed="false" data-v="Individuell" data-r="6" data-f="6"><b>Individuell</b><small>Wir finden es zusammen raus</small></button>
+</div>
+<div class="lbl">Extras <em>Mehrfachauswahl</em></div>
+<div class="opts" data-q="extras">
+<button type="button" class="chip" aria-pressed="false">Flyer</button><button type="button" class="chip" aria-pressed="false">Stories</button><button type="button" class="chip" aria-pressed="false" data-v="Account-Management (Posten, Profil & Beschreibungen)">Account-Management</button><button type="button" class="chip" aria-pressed="false">VFX &amp; 3D</button>
+</div>
+<div class="lbl">Laufzeit</div>
+<div class="opts" data-q="laufzeit" data-single>
+<button type="button" class="chip" aria-pressed="false">Erstmal 1 Monat testen</button><button type="button" class="chip" aria-pressed="true">3 Monate</button><button type="button" class="chip" aria-pressed="false">6 Monate</button>
+</div>
+</div>
+</div></div>
+
+<label class="lbl" for="msg">Noch was? <em>optional</em></label>
 <textarea id="msg" placeholder="z. B. neue Eröffnung im Februar, Fokus auf unser Mittagsangebot …"></textarea>
 <div class="send">
-<a class="btn btn-p" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c.3 2.3 2.4 4.6 5 5.3l1.2-1.3 2 1-.5 1.6c-4.6.3-8.5-3.6-8.2-8.2l1.6-.5 1 2z"/></svg>Per WhatsApp senden</a>
-<a class="btn btn-g" id="em" href="#">Per E-Mail senden</a>
+<a class="btn btn-p btn-big" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c.3 2.3 2.4 4.6 5 5.3l1.2-1.3 2 1-.5 1.6c-4.6.3-8.5-3.6-8.2-8.2l1.6-.5 1 2z"/></svg>Angebot anfordern</a>
+<a class="mail-link" id="em" href="#">oder per E-Mail</a>
 </div>
-<p class="note">Deine Auswahl wird nicht gespeichert. Sie wird erst verschickt, wenn du in WhatsApp oder deinem E-Mail-Programm auf Senden drückst.</p>
+<p class="promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kostenlos &amp; unverbindlich · Antwort innerhalb von 1 Werktag</p>
 </form>
 </div>
 </div></section>
@@ -257,7 +321,7 @@ body.show-impressum #impressum,body.show-datenschutz #datenschutz{display:block}
 <p>Angaben gemäß § 5 DDG</p>
 <p>Mouhammad Sanbaki<br>Damask Films – Videografie &amp; Marketing<br>c/o POSTFLEX PFX-547-857<br>Emsdettener Straße 10<br>48268 Greven</p>
 <h2>Kontakt</h2>
-<p>Telefon: 0155 6049 1956<br>E-Mail: <a href="mailto:kontakt@damaskfilms.de">kontakt@damaskfilms.de</a></p>
+<p>Telefon: <a href="tel:+4915560491956">0155 6049 1956</a><br>E-Mail: <a href="mailto:kontakt@damaskfilms.de">kontakt@damaskfilms.de</a></p>
 </div></section>
 
 <section class="legal" id="datenschutz"><div class="wrap">
@@ -297,66 +361,72 @@ reel:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M
 foto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>',
 flyer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>'
 };
-var ITEMS=[
-{k:'reel',n:'Reels',d:'pro Monat',max:20,v:4,ico:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>'},
-{k:'foto',n:'Fotos',d:'pro Monat',max:30,v:4,ico:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>'},
-{k:'flyer',n:'Flyer',d:'pro Monat',max:10,v:1,ico:'<path d="M6 2.5h9l4 4v15H6z"/><path d="M15 2.5v4h4M9 11h7M9 14.5h7"/>'},
-{k:'story',n:'Story-Clips',d:'pro Woche',max:14,v:0,ico:'<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="4"/>'},
-{k:'film',n:'Imagefilm',d:'60 Sekunden, für Website & Google',max:3,v:0,ico:'<rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 10l5-3v10l-5-3"/>'},
-{k:'tag',n:'Drehtermine',d:'pro Monat',max:8,v:2,ico:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'}
-];
-var unit={reel:'Reels',foto:'Fotos',flyer:'Flyer',story:'Story-Clips',film:'Imagefilm',tag:'Drehtermine'};
-var box=document.getElementById('items');
-ITEMS.forEach(function(it){
- var r=document.createElement('div');r.className='row';
- r.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+it.ico+'</svg><div class="t"><b id="l-'+it.k+'">'+it.n+'</b><small>'+it.d+'</small></div><div class="step-ctl" role="group" aria-labelledby="l-'+it.k+'"><button type="button" aria-label="'+it.n+' weniger">−</button><output aria-live="polite">'+it.v+'</output><button type="button" aria-label="'+it.n+' mehr">+</button></div>';
- var b=r.querySelectorAll('button'),o=r.querySelector('output');
- b[0].onclick=function(){if(it.v>0){it.v--;o.textContent=it.v;draw(it.k,-1)}};
- b[1].onclick=function(){if(it.v<it.max){it.v++;o.textContent=it.v;draw(it.k,1)}};
- box.appendChild(r);
+var FILM='<div class="tile t-film">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 10l5-3v10l-5-3"/></svg>IMAGEFILM</div>';
+var form=document.getElementById('form'),mode='once';
+function sel(q){return [].slice.call(form.querySelectorAll('[data-q="'+q+'"] [aria-pressed=true]'))}
+function val(q){var s=sel(q);return s.length?(s[0].dataset.v||s[0].textContent):''}
+function vals(q){return sel(q).map(function(b){return b.dataset.v||b.textContent})}
+form.querySelectorAll('[data-q]').forEach(function(g){
+ var single=g.hasAttribute('data-single');
+ g.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+  if(single){g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+  draw(true)}})
 });
-var biz='Restaurant';
-document.querySelectorAll('#biz .chip').forEach(function(c){c.onclick=function(){document.querySelectorAll('#biz .chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');biz=c.textContent;draw()}});
-var vfx=document.getElementById('vfx'),mon=document.getElementById('mon'),msg=document.getElementById('msg');
-vfx.onchange=function(){draw()};mon.onchange=function(){upd()};msg.oninput=function(){upd()};
-function get(k){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].k===k)return ITEMS[i].v}
+var hint={once:'Ein Video, Fotos oder Flyer – einmal und fertig.',month:'Jeden Monat frischer Content für deine Kanäle.'};
+function setMode(m){mode=m;form.classList.toggle('month',m==='month');
+ form.querySelectorAll('#seg button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.mode===m?'true':'false')});
+ document.getElementById('seghint').textContent=hint[m];draw(true)}
+form.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode)}});
+// Wischen zwischen Einmalig und Monatlich
+(function(){var x0=null,y0=null;var el=document.getElementById('panes'),sg=document.getElementById('seg');
+[el,sg].forEach(function(t){
+ t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ t.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)setMode(dx<0?'month':'once')},{passive:true});
+});})();
+var msg=document.getElementById('msg');msg.oninput=function(){upd()};
 var grid=document.getElementById('grid'),hl=document.getElementById('hl'),days=document.getElementById('days'),cnt=document.getElementById('count'),ph=document.getElementById('phone');
-var handles={Restaurant:'dein_restaurant',Friseur:'dein_barbershop',Laden:'dein_laden','Café':'dein_cafe',Sonstiges:'dein_business'};
+var handles={Restaurant:'dein_restaurant',Friseur:'dein_barbershop',Laden:'dein_laden','Café':'dein_cafe',Fitness:'dein_gym',Praxis:'deine_praxis',Sonstiges:'dein_business'};
 var LIMIT=15;
-function draw(changed,dir){
- ph.classList.toggle('vfx',vfx.checked);
- document.getElementById('pname').textContent=handles[biz]||'dein_business';
- document.getElementById('ava').textContent=(biz[0]||'D').toUpperCase();
- var seq=[],r=get('reel'),f=get('foto'),fl=get('flyer');
- var mx=Math.max(r,f,fl);
+function draw(anim){
+ var biz='',r=0,f=0,fl=0,film=0,st=0,fx=false,total=0;
+ if(mode==='once'){var w=vals('was');r=w.indexOf('Reel')>-1?1:0;film=w.indexOf('Imagefilm')>-1?1:0;f=w.indexOf('Fotos')>-1?6:0;fl=w.indexOf('Flyer')>-1?1:0;
+  var vid=r||film,dreh=!w.length||r||film||f;form.querySelectorAll('[data-for-video]').forEach(function(e){e.classList.toggle('hide',!vid)});form.querySelectorAll('[data-for-dreh]').forEach(function(e){e.classList.toggle('hide',!dreh)})}
+ else{var p=sel('paket')[0];r=+p.dataset.r;f=+p.dataset.f;var ex=vals('extras');fl=ex.indexOf('Flyer')>-1?2:0;st=ex.indexOf('Stories')>-1?4:0;fx=ex.indexOf('VFX & 3D')>-1}
+ ph.classList.toggle('vfx',fx);
+ document.getElementById('pname').textContent='dein_business';
+ document.getElementById('ava').textContent='D';
+ var seq=[],mx=Math.max(r,f,fl);
  for(var i=0;i<mx;i++){if(i<r)seq.push('reel');if(i<f)seq.push('foto');if(i<fl)seq.push('flyer')}
- var old=grid.querySelectorAll('.tile:not(.t-film)').length;
- var h='';
- for(var j=0;j<get('film');j++)h+='<div class="tile t-film" style="animation:none">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 10l5-3v10l-5-3"/></svg>IMAGEFILM</div>';
- var shown=Math.min(seq.length,LIMIT-get('film')*3);
- for(var k=0;k<shown;k++){var t=seq[k];h+='<div class="tile t-'+t+'"'+(k<old&&changed!=='reel'&&changed!=='foto'&&changed!=='flyer'?' style="animation:none"':(k<old-1?' style="animation:none"':''))+'>'+ICON[t]+(t==='reel'&&vfx.checked?'<span class="badge">3D</span>':'')+'</div>'}
- if(seq.length>shown&&shown>=0)h+='<div class="more">+ '+(seq.length-shown)+' weitere</div>';
- if(!seq.length&&!get('film'))h='<div class="empty">Leg los: Drück rechts auf + und dein Feed füllt sich.</div>';
+ var h='';for(var j=0;j<film;j++)h+=FILM;
+ var shown=Math.min(seq.length,LIMIT-film*3);
+ for(var k=0;k<shown;k++){var t=seq[k];h+='<div class="tile t-'+t+'"'+(anim?' style="animation-delay:'+(k*25)+'ms"':'')+'>'+ICON[t]+(t==='reel'&&fx?'<span class="badge">3D</span>':'')+'</div>'}
+ if(seq.length>shown)h+='<div class="more">+ '+(seq.length-shown)+' weitere</div>';
+ if(!seq.length&&!film)h='<div class="empty">Wähl rechts aus, was du brauchst, und dein Feed füllt sich.</div>';
  grid.innerHTML=h;
- if(changed==='film'&&dir>0){var fs=grid.querySelectorAll('.t-film');if(fs.length)fs[fs.length-1].style.animation=''}
- var s=get('story'),hh='';for(var q=0;q<Math.min(s,6);q++)hh+='<i'+(changed==='story'&&q===s-1?'':' style="animation:none"')+'></i>';hl.innerHTML=hh;
- var d=get('tag'),dh='';if(d){dh='<span>Drehtermine</span>';for(var w=0;w<d;w++)dh+='<i'+(changed==='tag'&&w===d-1?'':' style="animation:none"')+'>'+(w+1)+'</i>'}days.innerHTML=dh;
- var total=r+f+fl;
+ var hh='';for(var q=0;q<st;q++)hh+='<i></i>';hl.innerHTML=hh;
+ days.innerHTML='';
+ total=r+f+fl+film;
  document.getElementById('pposts').textContent=total;
- cnt.innerHTML=total?'<b>'+total+'</b> Beiträge '+(mon.checked?'im Monat':'insgesamt'):'';
+ cnt.innerHTML=total?(mode==='month'?'<b>'+(r+f+fl)+'</b> Beiträge im Monat':'Dein Projekt: <b>'+total+'</b> '+(total===1?'Beitrag':'Beiträge')):'';
  upd();
 }
 function upd(){
- var m=mon.checked,L=['Hallo Damask Films,','','ich interessiere mich für folgendes Projekt:','','Business: '+biz,'Laufzeit: '+(m?'monatlich':'einmalig')];
- ITEMS.forEach(function(it){if(it.v){var d=it.d;if(!m&&(d==='pro Monat'))d='';L.push('• '+it.v+' '+unit[it.k]+(d&&it.k!=='film'?' '+d:''))}});
- if(vfx.checked)L.push('• mit VFX & 3D-Effekten');
+ var L=['Hallo Damask Films,','','ich hätte gern ein Angebot:',''];
+ L.push('Art: '+(mode==='once'?'Einmaliger Auftrag':'Monatlich'));
+ if(mode==='once'){var w=vals('was');L.push('Was: '+(w.length?w.join(', '):'noch offen'));
+  if(w.indexOf('Reel')>-1||w.indexOf('Imagefilm')>-1)L.push('Videolänge: '+val('laenge'));
+  L.push((form.querySelector('[data-q=ort]').classList.contains('hide')?'Wann: '+val('wann'):'Drehort: '+val('ort')+'\nWann: '+val('wann')))}
+ else{var p=sel('paket')[0];L.push('Umfang: '+p.dataset.v+(p.dataset.v!=='Individuell'?' ('+p.querySelector('small').textContent+' pro Monat)':''));
+  var ex=vals('extras');if(ex.length)L.push('Extras: '+ex.join(', '));L.push('Laufzeit: '+val('laufzeit'))}
  if(msg.value.trim())L.push('','Notiz: '+msg.value.trim());
- L.push('','Bitte meldet euch mit einem Angebot. Danke!');
+ L.push('','Danke!');
  var t=L.join('\n');
  document.getElementById('wa').href='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
- document.getElementById('em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Projektanfrage – '+biz)+'&body='+encodeURIComponent(t);
+ document.getElementById('em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Angebotsanfrage – '+(mode==='once'?'Einmaliger Auftrag':'Monatlich'))+'&body='+encodeURIComponent(t);
 }
-draw();
+draw(false);
 function route(){var h=location.hash.slice(1);document.body.classList.remove('show-legal','show-impressum','show-datenschutz');if(h==='impressum'||h==='datenschutz'){document.body.classList.add('show-legal','show-'+h);setTimeout(function(){window.scrollTo(0,0)},0)}}
 window.addEventListener('hashchange',route);route();
 })();
@@ -366,7 +436,8 @@ window.addEventListener('hashchange',route);route();
 (function(){var M='kontakt@damaskfilms.de',T=document.getElementById('toast'),tm;
 function show(x){T.textContent=x;T.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){T.classList.remove('on')},4000)}
 function copy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);return}}catch(e){}try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}catch(e){}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a[href^="tel:"]');if(t){copy('0155 6049 1956');show('Nummer kopiert: 0155 6049 1956');return}
+var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;
 if(a.id==='em'){var b='';try{b=decodeURIComponent((a.getAttribute('href').split('body=')[1]||''))}catch(x){}copy(M+'\n\n'+b);show('Falls sich keine Mail-App öffnet: Adresse '+M+' und deine Anfrage wurden kopiert.')}
 else{copy(M);show('E-Mail-Adresse kopiert: '+M)}},true);})();
 </script>
